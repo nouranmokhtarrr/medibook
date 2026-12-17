@@ -5,7 +5,6 @@ import '../contract/services.dart';
 class FirebaseAuthService implements AuthService {
   final FirebaseAuth _auth;
 
-  // Use the given auth (the tests pass one), otherwise the real one.
   FirebaseAuthService({FirebaseAuth? auth})
       : _auth = auth ?? FirebaseAuth.instance;
 

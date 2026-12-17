@@ -12,7 +12,6 @@ class SqfliteAppointmentStore implements AppointmentStore {
 
   SqfliteAppointmentStore({this.factory, this.path});
 
-  // Open the database once, then reuse it.
   Future<Database> get _database async {
     _db ??= await _open();
     return _db!;
@@ -39,7 +38,7 @@ class SqfliteAppointmentStore implements AppointmentStore {
   @override
   Future<int> insert(Appointment appointment) async {
     final db = await _database;
-    final row = appointment.toMap()..remove('id'); // the database sets the id
+    final row = appointment.toMap()..remove('id');
     return db.insert('appointments', row);
   }
 

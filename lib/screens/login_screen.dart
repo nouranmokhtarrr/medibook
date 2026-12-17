@@ -19,14 +19,6 @@ class _LoginScreenState extends State<LoginScreen> {
   bool _busy = false;
 
   @override
-  void initState() {
-    super.initState();
-    if (ServiceScope.of(context).auth.currentEmail != null) {
-      WidgetsBinding.instance.addPostFrameCallback((_) => _openDoctors());
-    }
-  }
-
-  @override
   void dispose() {
     _emailController.dispose();
     _passwordController.dispose();
@@ -59,14 +51,20 @@ class _LoginScreenState extends State<LoginScreen> {
       }
       _openDoctors();
     } on AuthFailure catch (e) {
-      if (mounted) setState(() => _error = e.message);
-    } finally {
-      if (mounted) setState(() => _busy = false);
+      if (mounted) {
+        setState(() {
+          _error = e.message;
+          _busy = false;
+        });
+      }
     }
   }
 
   @override
   Widget build(BuildContext context) {
+    if (ServiceScope.of(context).auth.currentEmail != null) {
+      return const DoctorsScreen();
+    }
     return Scaffold(
       body: SafeArea(
         child: SingleChildScrollView(
