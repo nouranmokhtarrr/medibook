@@ -74,7 +74,8 @@ class _LoginScreenState extends State<LoginScreen> {
             children: [
               const SizedBox(height: 32),
               Icon(Icons.local_hospital,
-                  size: 72, color: Theme.of(context).colorScheme.primary),
+                  size: 72,
+                  color: Theme.of(context).appBarTheme.backgroundColor), // teal
               const SizedBox(height: 8),
               const Text(
                 'MediBook',

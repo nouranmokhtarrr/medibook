@@ -49,10 +49,9 @@ class _DoctorsScreenState extends State<DoctorsScreen> {
   Future<void> _logout() async {
     await ServiceScope.of(context).auth.signOut();
     if (!mounted) return;
-    Navigator.pushAndRemoveUntil(
+    Navigator.pushReplacement(
       context,
       MaterialPageRoute(builder: (context) => const LoginScreen()),
-          (route) => false,
     );
   }
 
@@ -131,7 +130,7 @@ class _DoctorsScreenState extends State<DoctorsScreen> {
           key: K.doctorCard(doctor.id),
           child: ListTile(
             leading: CircleAvatar(
-              backgroundColor: Theme.of(context).colorScheme.primary,
+              backgroundColor: Theme.of(context).appBarTheme.backgroundColor,
               foregroundColor: Colors.white,
               child: const Icon(Icons.person),
             ),

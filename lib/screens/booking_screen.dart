@@ -42,12 +42,13 @@ class _BookingScreenState extends State<BookingScreen> {
   String _two(int n) => n.toString().padLeft(2, '0');
 
   Future<void> _pickDate() async {
-    final today = DateUtils.dateOnly(DateTime.now());
+    final now = DateTime.now();
+    final today = DateTime(now.year, now.month, now.day);
     final picked = await showDatePicker(
       context: context,
       initialDate: today,
-      firstDate: today, // no past dates
-      lastDate: DateTime(today.year + 1, 12, 31),
+      firstDate: today,
+      lastDate: DateTime(2100),
     );
     if (picked != null) {
       _dateController.text =

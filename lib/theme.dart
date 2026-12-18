@@ -6,7 +6,7 @@ ThemeData buildTheme() {
   final shape = RoundedRectangleBorder(borderRadius: BorderRadius.circular(8));
 
   return ThemeData(
-    colorScheme: ColorScheme.fromSeed(seedColor: teal).copyWith(primary: teal),
+    colorSchemeSeed: teal,
     scaffoldBackgroundColor: const Color(0xFFF5F5F5),
     appBarTheme: const AppBarTheme(
       backgroundColor: teal,
